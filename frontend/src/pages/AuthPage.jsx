@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ArrowLeft, Sun, Moon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -25,6 +25,7 @@ export default function AuthPage({ initialMode = 'login' }) {
   const { theme, setTheme } = useTheme();
   const toast = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [mode, setMode] = useState(initialMode);
   const [fullName, setFullName] = useState('');
@@ -46,9 +47,15 @@ export default function AuthPage({ initialMode = 'login' }) {
 
   useEffect(() => {
     if (isAuthenticated) {
-      navigate(doshaLabel ? '/' : '/dosha-quiz', { replace: true });
+      const from = location.state?.from;
+      const isSafeInternal =
+        typeof from === 'string' &&
+        from.startsWith('/') &&
+        !from.startsWith('//') &&
+        !['/auth', '/login', '/signup'].includes(from);
+      navigate(isSafeInternal ? from : doshaLabel ? '/' : '/dosha-quiz', { replace: true });
     }
-  }, [isAuthenticated, doshaLabel, navigate]);
+  }, [isAuthenticated, doshaLabel, location.state, navigate]);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

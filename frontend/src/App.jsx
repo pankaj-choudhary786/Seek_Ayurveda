@@ -20,6 +20,7 @@ import AyurSaathiBookmarks from './pages/AyurSaathiBookmarks';
 import ContactSupport from './pages/ContactSupport';
 import NotFoundPage from './pages/NotFoundPage';
 import AdminRoute from './components/admin/AdminRoute';
+import ProtectedRoute from './components/auth/ProtectedRoute';
 import AdminLayout from './components/admin/AdminLayout';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminOverview from './pages/admin/AdminOverview';
@@ -55,13 +56,55 @@ function AppRoutes() {
 
       {/* Main editorial app shell routes */}
       <Route path="/" element={<AppLayout><LandingHome /></AppLayout>} />
-      <Route path="/profile" element={<AppLayout><AuthDoshaProfile /></AppLayout>} />
-      <Route path="/dosha-quiz" element={<AppLayout><AuthDoshaProfile defaultTab="quiz" /></AppLayout>} />
-      <Route path="/scanner" element={<AppLayout><ProductSafetyScanner /></AppLayout>} />
-      <Route path="/pantry" element={<AppLayout><AyushPantry /></AppLayout>} />
-      <Route path="/vaidyas" element={<AppLayout><VaidyaLocator /></AppLayout>} />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <AppLayout><AuthDoshaProfile /></AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dosha-quiz"
+        element={
+          <ProtectedRoute>
+            <AppLayout><AuthDoshaProfile defaultTab="quiz" /></AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/scanner"
+        element={
+          <ProtectedRoute>
+            <AppLayout><ProductSafetyScanner /></AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/pantry"
+        element={
+          <ProtectedRoute>
+            <AppLayout><AyushPantry /></AppLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/vaidyas"
+        element={
+          <ProtectedRoute>
+            <AppLayout><VaidyaLocator /></AppLayout>
+          </ProtectedRoute>
+        }
+      />
       <Route path="/info-hub" element={<AppLayout><InformationHub /></AppLayout>} />
-      <Route path="/ayursaathi" element={<AppLayout><AyurSaathiBookmarks /></AppLayout>} />
+      <Route
+        path="/ayursaathi"
+        element={
+          <ProtectedRoute>
+            <AppLayout><AyurSaathiBookmarks /></AppLayout>
+          </ProtectedRoute>
+        }
+      />
       <Route path="/contact" element={<AppLayout><ContactSupport /></AppLayout>} />
 
       {/* Dedicated Admin Panel route tree */}
