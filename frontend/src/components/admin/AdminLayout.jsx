@@ -80,7 +80,7 @@ export default function AdminLayout() {
                 <BrandLogo variant="light" className="w-full h-full" alt="SeekAyurveda logo" />
               </span>
               <div className="min-w-0 flex flex-col justify-center gap-0.5">
-                <span className="font-script font-normal text-[17px] leading-none inline-block translate-y-[0.37em] truncate">
+                <span className="font-script font-normal text-[17px] leading-none inline-block translate-y-[0.37em] truncate text-[#FBF6D8]">
                   Seek<span className="text-[#6EE7B7]">Ayurveda</span>
                 </span>
                 <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#B7CEC3]">
@@ -154,7 +154,7 @@ export default function AdminLayout() {
         >
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <span className="font-script font-normal text-[18px] leading-none pt-1.5">
+              <span className="font-script font-normal text-[18px] leading-none pt-1.5 text-[#FBF6D8]">
                 Seek<span className="text-[#6EE7B7]">Ayurveda</span>
               </span>
               <button

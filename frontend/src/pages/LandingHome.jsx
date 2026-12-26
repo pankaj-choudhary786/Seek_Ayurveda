@@ -341,7 +341,7 @@ export default function LandingHome() {
         <div className="hero-foreground relative z-20 flex-1 sm:flex-initial w-full max-w-4xl mx-auto px-4 sm:px-8 lg:px-12 pt-24 pb-12 sm:pt-32 sm:pb-16 lg:pb-20 text-center flex flex-col items-center justify-between sm:justify-center gap-6 lg:gap-8 will-change-transform">
           <div className="flex-1 sm:flex-initial flex flex-col items-center justify-center gap-3.5 sm:gap-5 px-1">
             <h1 className="hero-title font-script font-normal text-[34px] min-[390px]:text-[40px] sm:text-[52px] lg:text-[66px] leading-[1.35] tracking-normal text-[#FBF6D8] px-2 pt-2 drop-shadow-[0_4px_24px_rgba(0,0,0,0.3)]">
-              SeekAyurveda
+              Seek<span className="text-[#6EE7B7]">Ayurveda</span>
             </h1>
 
             <span
