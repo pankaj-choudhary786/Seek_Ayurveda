@@ -273,7 +273,27 @@
     background: rgba(16, 62, 46, 0.94);
   }
 
-  /* Subtle glassy container for the Auth form */
+  /* Frosted circular glass badge for the Ayursathi mascot (welcome screen & navbar parity) */
+  .ayursaathi-logo-glass {
+    border-radius: 9999px;
+    background: rgba(20, 83, 59, 0.1);
+    border: 1px solid rgba(20, 83, 59, 0.24);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      0 8px 22px -6px rgba(20, 83, 59, 0.24);
+  }
+
+  .dark .ayursaathi-logo-glass {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      0 8px 24px -6px rgba(0, 0, 0, 0.42);
+  }
+
+  /* Minimal Glassmorphic Auth card */
   .auth-glass {
     background: rgba(255, 255, 255, 0.52);
     backdrop-filter: blur(28px) saturate(190%);
@@ -428,6 +448,45 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Botpress Webchat collision-free styling:
+   Hide any floating Botpress launcher bubbles so only SeekAyurveda's branded
+   AyurSaathi button appears. The real chat renders inside its own embedded
+   iframe container (.bp-embedded-frame) inside the AyurSaathi drawer. */
+.bpFab,
+.bpFabWrapper,
+button.bpFab,
+#fab-root,
+[id^="bp-fab"],
+div[class*="bpFab"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.bp-embedded-frame {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#bp-embedded-webchat > *,
+#bp-embedded-webchat .bpWebchat,
+#bp-embedded-webchat .bpEmbeddedWebchat,
+#bp-embedded-webchat #webchat-root,
+#bp-embedded-webchat iframe {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 /* Reduced motion accessibility */
